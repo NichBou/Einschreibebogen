@@ -1,9 +1,9 @@
 ﻿namespace Einschreibebogen.Data.Models
 {
-    public class Bildungsweg
+    public class BildungswegModel
     {
-        public int ID { get; set; }
-        public LetzteSchule letzteSchule { get; set; }
+        public int Id { get; set; }
+        public LetzteSchuleModel LetzteSchule { get; set; }
         public DateOnly Schuljahr { get; set; }
         public DateOnly MaturaAb { get; set; }
         public DateOnly LehreAb { get; set; }
