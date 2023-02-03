@@ -6,8 +6,7 @@ namespace Einschreibebogen.Data.Models
     {
         [Key]
         public int Id { get; set; }
-        [Required]
-        [StringLength(50, ErrorMessage = "Name zu lang!")]
+        [Required, StringLength(50, ErrorMessage = "Name zu lang!")]
         public string Name { get; set; }
     }
 }

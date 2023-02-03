@@ -6,10 +6,13 @@ namespace Einschreibebogen.Data.Models
     {
         [Key]
         public int Id { get; set; }
+        [Required, StringLength(50, ErrorMessage = "Vorname zu lang!")]
         public string Vorname { get; set; }
+        [Required, StringLength(50, ErrorMessage = "nachname zu lang!")]
         public string Nachname { get; set; }
-        public VerhaeltnisModel Verhaeltnis { get; set; }
-        public AdresseModel Adresse { get; set; }
-        public int MyProperty { get; set; }
+        [ValidateComplexType]
+        public VerhaeltnisModel Verhaeltnis { get; set; } = new();
+        [Required]
+        public AdresseModel Adresse { get; set; } = new();
     }
 }

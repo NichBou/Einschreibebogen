@@ -1,9 +1,24 @@
-﻿@page "/einschreiben"
+﻿@page "/document"
+
+@using Einschreibebogen.Data.Models
 
 <h3>Einschreibebogen</h3>
 
+<EditForm Model="@bogen" OnValidSubmit="@HandleSubmit">
+    <ObjectGraphDataAnnotationsValidator />
+    
+    <InputText @bind-Value="bogen.PersoenlicheAngaben.Nachname" />
 
+    <button type="submit">Submit</button>
+
+    <ValidationSummary />
+</EditForm>
 
 @code {
-    
+    private EinschreibebogenModel bogen = new();
+
+    private void HandleSubmit()
+    {
+        Console.WriteLine(bogen.PersoenlicheAngaben.Nachname);
+    }
 }

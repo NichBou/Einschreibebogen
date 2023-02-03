@@ -6,8 +6,8 @@ namespace Einschreibebogen.Data.Models
     {
         [Key]
         public int Id { get; set; }
-        [Required]
-        public RichtungModel Richtung { get; set; }
+        [ValidateComplexType]
+        public RichtungModel Richtung { get; set; } = new();
         [Required]
         public bool Heimplatz { get; set; }
     }
